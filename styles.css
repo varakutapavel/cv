@@ -67,3 +67,28 @@
   .project-card { padding: 18px; }
   .project-art { aspect-ratio: 4 / 3; }
 }
+
+
+/* Center the profile and education content on desktop */
+.intro {
+  display: block;
+}
+.intro-content {
+  width: min(100%, 1040px);
+  max-width: 1040px;
+  margin-inline: auto;
+}
+.intro-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(36px, 6vw, 88px);
+  max-width: 100%;
+}
+@media (max-width: 680px) {
+  .intro-content {
+    width: 100%;
+  }
+  .intro-columns {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

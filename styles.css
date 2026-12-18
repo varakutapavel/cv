@@ -48,3 +48,22 @@
  .project-info{display:grid;grid-template-columns:minmax(0,1fr) 20px}
  .tags span{font-size:8px;padding:5px 6px}
 }
+
+
+/* Responsive portfolio and timeline hardening */
+@media (max-width: 760px) {
+  .site-shell { padding-left: 5%; padding-right: 5%; }
+  .timeline-item { grid-template-columns: minmax(0, 1fr) 25px; }
+  .timeline-item > :first-child { grid-column: 1; }
+  .timeline-item > :nth-child(2) { grid-column: 1; }
+  .timeline-item > :last-child { grid-column: 2; grid-row: 1 / span 2; }
+  .project-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .project-card, .project-art { min-width: 0; max-width: 100%; }
+  .project-art { min-height: 0; aspect-ratio: 16 / 10; }
+  .project-card h3, .project-card p, .timeline-item { overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  .site-shell { padding-left: 20px; padding-right: 20px; }
+  .project-card { padding: 18px; }
+  .project-art { aspect-ratio: 4 / 3; }
+}

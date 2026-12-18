@@ -18,7 +18,7 @@ jobs:
 
       - name: Stamp static assets with commit version
         env:
-          BUILD_VERSION: ${{ github.sha }}
+          BUILD_VERSION: \${{ github.sha }}
         run: |
           python3 - <<'PY'
           import os
@@ -28,8 +28,8 @@ jobs:
           version = os.environ["BUILD_VERSION"][:12]
           path = Path("index.html")
           html = path.read_text(encoding="utf-8")
-          html = re.sub(r'(styles\\.css\\?v=)[^"\\']+', lambda m: m.group(1) + version, html)
-          html = re.sub(r'(script\\.js\\?v=)[^"\\']+', lambda m: m.group(1) + version, html)
+          html = re.sub(r'(styles\.css\?v=)[^"\']+', lambda m: m.group(1) + version, html)
+          html = re.sub(r'(script\.js\?v=)[^"\']+', lambda m: m.group(1) + version, html)
           path.write_text(html, encoding="utf-8")
           PY
 
